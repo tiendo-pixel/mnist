@@ -224,6 +224,8 @@ def confusion_matrix(y_true, y_pred):
             cm[i, j] = np.sum((y_true == true_cls) & (y_pred == pred_cls))
     return cm
 
+def roc_auc_score():
+    return
 class GaussianNB():
     def __init__(self, var_smoothing: float = 1e-3):
         """
@@ -327,6 +329,9 @@ y_pred = model.predict(X_test)
 # 6. Compute evaluation metrics
 acc = accuracy_score(y_test, y_pred)
 print(f"\nTest Accuracy: {acc * 100:.2f}%")
+print(f"Precision (macro avg): {precision_score(y_test, y_pred):.4f}")
+print(f"Recall (macro avg): {recall_score(y_test, y_pred):.4f}")
+print(f"F1-Score (macro avg): {f1_score(y_test, y_pred):.4f}")
 
 # 7. Print comprehensive classification report
 report = classification_report(y_test, y_pred)

@@ -252,7 +252,7 @@ time_exact = (datetime.datetime.now() - start).total_seconds()
 training_loss = [multinomial_logreg_total_loss(X_train, Y_train_onehot, W, gamma) for W in params_1000]
 test_loss = [multinomial_logreg_total_loss(X_test, Y_test_onehot, W, gamma) for W in params_1000]
 
-# 4. Estimate errors via random subsampling (sizes 100 and 1000) and measure runtimes
+# 4. Estimate errors via random sub-sampling (sizes 100 and 1000) and measure runtimes
 start = datetime.datetime.now()
 train_err_100 = [estimate_multinomial_logreg_error(X_train, Y_train_onehot, W, 100) for W in params_1000]
 test_err_100 = [estimate_multinomial_logreg_error(X_test, Y_test_onehot, W, 100) for W in params_1000]
