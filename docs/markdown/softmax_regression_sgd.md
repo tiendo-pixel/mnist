@@ -36,16 +36,16 @@ The regularized single-example loss is
 
 $$
 L_i(W)
-= -y_i^\top \log(p_i)
-+ \frac{\gamma}{2}\lVert W\rVert_F^2
+= -y_i^\top \log(p_i) +
+\frac{\gamma}{2}\lVert W\rVert_F^2
 $$
 
 The regularized gradient of the single-example loss is
 
 $$
 \nabla_W L_i(W)
-= x_i^\top(p_i-y_i)
-+ \gamma W
+= x_i^\top(p_i-y_i) +
+\gamma W
 $$
 
 Here, $x_i^\top(p_i-y_i)$ is the outer product of a 784-dimensional vector
@@ -72,8 +72,8 @@ a predicted probability is extremely small.
 
 $$
 \nabla_W L_i(W)
-= (p_i-y_i)x_i^\top
-+ \gamma W
+= (p_i-y_i)x_i^\top +
+\gamma W
 $$
 
 The code uses `np.outer(x, p - y)`, which has the same shape as $W$.
@@ -90,8 +90,8 @@ with
 
 $$
 L_i(W)
-= -y_i^\top\log\left(\operatorname{softmax}(x_iW)\right)
-+ \frac{\gamma}{2}\lVert W\rVert_F^2
+= -y_i^\top\log\left(\operatorname{softmax}(x_iW)\right) +
+\frac{\gamma}{2}\lVert W\rVert_F^2
 $$
 
 The gradient of the data term for one example is
@@ -107,8 +107,8 @@ for the full dataset is
 $$
 \nabla_W R(W)
 = \frac{1}{n}\sum_{i=1}^{n}
-x_i^\top\left(\operatorname{softmax}(x_iW)-y_i\right)
-+ \gamma W
+x_i^\top\left(\operatorname{softmax}(x_iW)-y_i\right) +
+\gamma W
 $$
 
 The batch gradient descent update is
@@ -206,8 +206,8 @@ The vectorized whole-dataset loss is
 $$
 L_{\text{total}}
 = -\frac{1}{n}\sum_{i=1}^{n}\sum_{j=1}^{10}
-Y_{ij}\log(P_{ij})
-+ \frac{\gamma}{2}\lVert W\rVert_F^2
+Y_{ij}\log(P_{ij}) +
+\frac{\gamma}{2}\lVert W\rVert_F^2
 $$
 
 The implementation uses `np.mean(np.sum(..., axis=-1))`, which is equivalent to
